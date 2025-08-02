@@ -1,0 +1,4 @@
+#!/command/execlineb -P
+
+# Redirect stderr to stdout
+fdmove -c 2 1 cron -f -L /data/log/cron.log

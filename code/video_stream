@@ -1,0 +1,35 @@
+#!/bin/bash
+
+ffmpeg \
+    -use_wallclock_as_timestamps 1 \
+    -i http://192.168.110.34:8080/video \
+    -c:v libx264 -preset veryfast -crf 23 \
+    -an \
+    -f tee -map 0:v "[f=segment:segment_time=60:reset_timestamps=1:strftime=1]video_%H_%M.mp4|[f=mpegts]udp://127.0.0.1:8080"
+
+: <<'BLOCK_COMMENT'
+
+ffmpeg -i http://192.168.x.x:xxxx/video \
+  -c copy -f tee "[f=segment:segment_time=1800]video_%03d.mp4|[f=mpegts]udp://127.0.0.1:1234"
+  -c:v libx264 -preset veryfast -crf 23 \
+ffmpeg \
+    -use_wallclock_as_timestamps 1 \
+    -i http://192.168.110.247:4747/video \
+    -c copy \
+    -f segment \
+    -segment_time 60 \
+    -reset_timestamps 1 \
+    -strftime 1 \
+    "video_%Y-%m-%d_%H-%M-%S.mkv"
+
+  ffmpeg -fflags +genpts \
+  -i http://192.168.110.247:4747/video \
+  -c:v libx264 -preset veryfast -crf 23 \
+  -f segment \
+  -segment_time 60 \
+  -reset_timestamps 1 \
+  -strftime 1 \
+  "video_%Y-%m-%d_%H-%M-%S.mp4"
+BLOCK_COMMENT
+
+

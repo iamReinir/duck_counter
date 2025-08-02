@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "LOGGER RUNNING"
+echo $LOG_DIR
+exec logutil-service $LOG_DIR/video_eater

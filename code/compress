@@ -1,0 +1,8 @@
+#!/bin/bash
+
+filename=${1%.*}
+
+ffmpeg -i "$@" \
+  -an \
+  -c:v libx264 -preset veryfast -crf 26 \
+  compressed_${filename}.mp4

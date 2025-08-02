@@ -1,0 +1,5 @@
+#!/bin/sh -e
+LOG_FILE=$LOG_DIR/video_eater
+mkdir -p $LOG_FILE
+chown nobody:nogroup $LOG_FILE
+chmod 02755 $LOG_FILE

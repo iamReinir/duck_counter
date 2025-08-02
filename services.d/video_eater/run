@@ -1,0 +1,33 @@
+#!/bin/sh
+
+: <<'BLOCK_COMMENT'
+
+# env values
+DB=$SQLITE_DB
+INPUT=$CV_OUTPUT
+OUTPUT=$FFMPEG_OUTPUT
+WORKING_DIR=$VIDEO_DIR
+VID_FORM=$VIDEO_FORMAT
+
+# Get config from sqlfile
+CAM_URL_QUERY="SELECT config_value FROM config WHERE config_key='CAM_URL';"
+SECTION_LENGTH_QUERY="SELECT config_value FROM config WHERE config_key='FOOTAGE_SECTION_LENGTH_MIN';"
+
+# Run the query and store result
+CAM_URL=$(sqlite3 "$DB" "$CAM_URL_QUERY")
+SECTION_LENGTH=$(sqlite3 "$DB" "$SECTION_LENGTH_QUERY")
+
+echo "URL : $CAM_URL"
+echo "SL : $SECTION_LENGTH"
+
+cd $WORKING_DIR
+
+# consume the CV output,
+exec 2>&1
+exec ffmpeg \
+    -use_wallclock_as_timestamps 1 \
+    -i ${INPUT} \
+    -c:v libx264 -preset veryfast -crf 23 \
+    -an -f tee -map 0:v "[f=segment:segment_time=${SECTION_LENGTH}:reset_timestamps=1:strftime=1]${VID_FORM}|[f=hls:hls_time=2:hls_list_size=5:hls_flags=delete_segments]${OUTPUT}"
+
+BLOCK_COMMENT

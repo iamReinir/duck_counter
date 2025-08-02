@@ -1,0 +1,13 @@
+services:
+  duck_count:
+    env_file: ".env"
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${BASE_DIR}/data:/data
+      - ${BASE_DIR}/code:/code
+    restart: unless-stopped
+    command: /bin/sh
+    stdin_open: true   # same as docker run -i
+    tty: true          # same as docker run -t

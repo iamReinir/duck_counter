@@ -1,0 +1,10 @@
+<h1>VIDEO STREAM</h1>
+<video id="video" controls autoplay></video>
+<script src="https://cdn.jsdelivr.net/npm/hls.js"></script>
+<script>
+if (Hls.isSupported()) {
+  const hls = new Hls();
+  hls.loadSource('http://localhost:8000/stream.m3u8');
+  hls.attachMedia(document.getElementById('video'));
+}
+</script>
